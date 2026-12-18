@@ -6,86 +6,95 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fx:id="favScrollPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="651.0" prefWidth="793.0" stylesheets="@../RVModel/design.css" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserDashboardRouteBusStopController">
-   <content>
-      <AnchorPane fx:id="favAnchorPane" prefHeight="782.0" prefWidth="774.0" styleClass="base-scroll">
+<AnchorPane fx:id="favAnchorPane" prefHeight="651.0" prefWidth="793.0" styleClass="page-root" stylesheets="@../RVModel/desgin.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserDashboardRouteBusStopController">
+   <children>
+      <VBox fx:id="favMainVBox" spacing="14.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="24.0" left="26.0" right="26.0" top="24.0" />
+         </padding>
          <children>
-            <VBox fx:id="favMainVBox" prefHeight="657.0" prefWidth="791.0" spacing="14.0" styleClass="busstops-root" AnchorPane.bottomAnchor="-336.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-               <padding>
-                  <Insets bottom="26.0" left="26.0" right="26.0" top="26.0" />
-               </padding>
+
+            <!-- Scroll လုပ်တဲ့အခါ မရွေ့ဘဲ အပေါ်မှာ Fixed ရှိနေမယ့် Header -->
+            <VBox prefHeight="52.0" prefWidth="678.0" spacing="3.0" styleClass="top-bar">
                <children>
-
-                  <!-- Header -->
-                  <VBox spacing="3.0">
+                  <HBox alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="52.0" prefWidth="726.0" spacing="12.0" styleClass="top-bar">
                      <children>
-                        <Label styleClass="title" text="Bus Stops">
-                           <font>
-                              <Font name="System Bold" size="21.0" />
-                           </font>
-                        </Label>
-                        <Label styleClass="subtitle" text="Select or search a bus route to view details">
-                           <font>
-                              <Font size="11.5" />
-                           </font>
-                        </Label>
+                        <VBox prefHeight="52.0" prefWidth="231.0" spacing="3.0">
+                           <children>
+                              <Label fx:id="lblStopsTitle" styleClass="title" text="Bus Stops">
+                                 <font>
+                                    <Font name="System Bold" size="21.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="lblStopsSubtitle" styleClass="subtitle" text="Select or search a bus route to view details">
+                                 <font>
+                                    <Font size="11.5" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+
+                        <Region prefHeight="52.0" prefWidth="62.0" HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="btnBackToRoutes" mnemonicParsing="false" onAction="#handleBack" prefHeight="37.0" prefWidth="103.0" styleClass="secondary-btn" text="← Back">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin></Button>
                      </children>
-                  </VBox>
-
-                  <!-- Dynamic Favorite List Container (updates when user clicks fav button) -->
-                  <VBox fx:id="favListContainer" maxWidth="1.7976931348623157E308" spacing="12.0">
-                     <children>
-
-                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="stop-item-card">
-                           <children>
-                              <Label styleClass="stop-name-label" text="Sule" />
-                              <Pane HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnFav46th1" mnemonicParsing="false" onAction="#toggleFavorite" styleClass="stop-fav-btn" text="♡" />
-                           </children>
-                        </HBox>
-
-                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="stop-item-card">
-                           <children>
-                              <Label styleClass="stop-name-label" text="46th Street" />
-                              <Pane HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnFav46th" mnemonicParsing="false" onAction="#toggleFavorite" styleClass="stop-fav-btn" text="♡" />
-                           </children>
-                        </HBox>
-
-                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="stop-item-card">
-                           <children>
-                              <Label styleClass="stop-name-label" text="50th Street" />
-                              <Pane HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnFav50th" mnemonicParsing="false" onAction="#toggleFavorite" styleClass="stop-fav-btn" text="♡" />
-                           </children>
-                        </HBox>
-
-                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="stop-item-card">
-                           <children>
-                              <Label styleClass="stop-name-label" text="Gon Nyin" />
-                              <Pane HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnFavGonNyin" mnemonicParsing="false" onAction="#toggleFavorite" styleClass="stop-fav-btn" text="♡" />
-                           </children>
-                        </HBox>
-
-                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="stop-item-card">
-                           <children>
-                              <Label styleClass="stop-name-label" text="Bo Gale Zay" />
-                              <Pane HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnFavBoGaleZay" mnemonicParsing="false" onAction="#toggleFavorite" styleClass="stop-fav-btn" text="♡" />
-                           </children>
-                        </HBox>
-
-                     </children>
-                  </VBox>
-
+                  </HBox>
                </children>
             </VBox>
+
+            <!-- အောက်ပိုင်း Card List တွေသာ Scroll ဖြစ်မယ့် ScrollPane -->
+            <ScrollPane fx:id="BusStopsScrollPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="route-scroll-pane" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+               <content>
+                  <!-- Dynamic Favorite List Container (updates when user clicks fav button) -->
+                  <VBox fx:id="favListContainer" maxWidth="1.7976931348623157E308" spacing="12.0" styleClass="route-list-container">
+                     <padding>
+                        <Insets bottom="8.0" left="2.0" right="6.0" top="4.0" />
+                     </padding>
+                     <children>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="item-card">
+                           <children>
+                              <Label styleClass="route-code" text="Sule" />
+                           </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="item-card">
+                           <children>
+                              <Label styleClass="route-code" text="46th Street" />
+                           </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="item-card">
+                           <children>
+                              <Label styleClass="route-code" text="50th Street" />
+                           </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="item-card">
+                           <children>
+                              <Label styleClass="route-code" text="Gon Nyin" />
+                           </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="item-card">
+                           <children>
+                              <Label styleClass="route-code" text="Bo Gale Zay" />
+                           </children>
+                        </HBox>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+
          </children>
-      </AnchorPane>
-   </content>
-</ScrollPane>
+      </VBox>
+   </children>
+</AnchorPane>

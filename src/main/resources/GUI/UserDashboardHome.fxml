@@ -12,11 +12,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fx:id="homeScrollPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="657.0" prefWidth="793.0" stylesheets="@../RVModel/design.css" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserDashboardHomeController">
+<ScrollPane fx:id="mainPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="657.0" prefWidth="793.0" styleClass="route-scroll-pane" stylesheets="@../RVModel/desgin.css" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserDashboardHomeController">
    <content>
-      <AnchorPane fx:id="homeAnchorPane" prefHeight="834.0" prefWidth="774.0" styleClass="content-canvas">
+      <AnchorPane fx:id="homeAnchorPane" prefHeight="834.0" prefWidth="774.0">
          <children>
-            <VBox fx:id="homeContentVBox" layoutY="-2.0" prefHeight="695.0" prefWidth="774.0" spacing="18.0" styleClass="content-canvas" AnchorPane.bottomAnchor="141.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-2.0">
+            <VBox fx:id="homeContentVBox" layoutY="-2.0" prefHeight="657.0" prefWidth="774.0" spacing="18.0" styleClass="page-root" AnchorPane.bottomAnchor="179.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-2.0">
                <padding>
                   <Insets bottom="26.0" left="26.0" right="26.0" top="26.0" />
                </padding>
@@ -51,7 +51,7 @@
 
                         <Pane HBox.hgrow="ALWAYS" />
 
-                        <TextField fx:id="txtsearch" onAction="#clicksearch" prefHeight="40.0" prefWidth="268.0" promptText="Search bus route (e.g. YBS 65)..." styleClass="search-field" />
+                        <TextField fx:id="txtsearch" onAction="#clicksearch" prefHeight="40.0" prefWidth="268.0" promptText="Search bus route (e.g. YBS 65)..." styleClass="search-input" />
                         <Button fx:id="btnmode" mnemonicParsing="false" onAction="#clickmode" styleClass="theme-toggle-btn" text="☀  dark" />
                      </children>
                   </HBox>
@@ -132,12 +132,12 @@
                                  <children>
                                     <VBox spacing="1.0">
                                        <children>
-                                          <Label styleClass="card-title" text="Route Details">
+                                          <Label styleClass="title" text="Route Details">
                                              <font>
                                                 <Font name="System Bold" size="13.5" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="lblDetailSubtitle" styleClass="card-subtitle" text="YBS 65  ·  Hledan → Dagon">
+                                          <Label fx:id="lblDetailSubtitle" styleClass="subtitle" text="YBS 65  ·  Hledan → Dagon">
                                              <font>
                                                 <Font size="10.0" />
                                              </font>
@@ -150,7 +150,7 @@
                               </HBox>
 
                               <!-- Dynamic Timeline -->
-                              <VBox fx:id="vboxTimelineStops" spacing="15.0" />
+                              <VBox fx:id="vboxTimelineStops" prefHeight="266.0" prefWidth="369.0" spacing="15.0" />
 
                               <Pane VBox.vgrow="ALWAYS" />
                               <Label styleClass="updated-caption" text="Updated just now">
@@ -165,11 +165,11 @@
                         </VBox>
 
                         <!-- Upcoming buses -->
-                        <VBox prefWidth="300.0" spacing="12.0" styleClass="surface-card" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="385.0" prefWidth="378.0" spacing="12.0" styleClass="surface-card" HBox.hgrow="ALWAYS">
                            <children>
                               <HBox alignment="CENTER_LEFT" spacing="8.0">
                                  <children>
-                                    <Label styleClass="card-title" text="Upcoming Buses">
+                                    <Label styleClass="title" text="Upcoming Buses">
                                        <font>
                                           <Font name="System Bold" size="13.5" />
                                        </font>

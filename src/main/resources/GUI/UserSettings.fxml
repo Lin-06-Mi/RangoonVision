@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="appSettingsAnchorPane" prefHeight="736.0" prefWidth="811.0" styleClass="page-root" stylesheets="@../RVModel/desgin.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserSettingsController">
+    <children>
+        <VBox fx:id="appSettingsMainVBox" prefHeight="709.0" prefWidth="811.0" spacing="16.0" styleClass="view-content" AnchorPane.bottomAnchor="47.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="24.0" left="26.0" right="26.0" top="24.0" />
+            </padding>
+            <children>
+
+                <!-- Scroll လုပ်တဲ့အခါ မရွေ့ဘဲ အပေါ်မှာ Fixed ရှိနေမယ့် Header -->
+                <VBox spacing="4.0">
+                    <children>
+                        <Label styleClass="title" text="Settings">
+                            <font>
+                                <Font name="System Bold" size="21.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- အောက်ပိုင်း Settings Cards သာ Scroll ဖြစ်မယ့် ScrollPane -->
+                <ScrollPane fx:id="appSettingsScrollPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="650.0" prefWidth="759.0" styleClass="route-scroll-pane" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <content>
+                        <HBox alignment="TOP_CENTER">
+                            <padding>
+                                <Insets bottom="14.0" left="4.0" right="10.0" top="6.0" />
+                            </padding>
+                            <children>
+                                <VBox maxWidth="Infinity" spacing="18.0" HBox.hgrow="SOMETIMES">
+                                    <children>
+
+                                        <!-- 1. Profile & Account Quick Card -->
+                                        <VBox spacing="14.0" styleClass="surface-card">
+                                            <padding>
+                                                <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+                                            </padding>
+                                            <children>
+                                                <Label styleClass="title" text="Profile &amp; Account">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
+
+                                                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                                                    <children>
+                                                        <StackPane prefHeight="58.0" prefWidth="58.0" styleClass="avatar-box">
+                                                            <children>
+                                                                <Label styleClass="subtitle" text="👤">
+                                                                    <font>
+                                                                        <Font size="22.0" />
+                                                                    </font>
+                                                                </Label>
+                                                                <ImageView fx:id="ivSettingsAvatar" fitHeight="58.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true" />
+                                                            </children>
+                                                        </StackPane>
+
+                                                        <VBox prefHeight="58.0" prefWidth="476.0" spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label fx:id="lblSettingsUserName" styleClass="card-title" text="UserName">
+                                                   <font>
+                                                      <Font name="System Bold" size="15.0" />
+                                                   </font></Label>
+                                                                <Label fx:id="lblSettingsUserRole" styleClass="card-subtitle" text="Passenger · Update profile photo or details" />
+                                                            </children>
+                                                        </VBox>
+                                                        <Button fx:id="btnOpenProfileTab" mnemonicParsing="false" onAction="#handleOpenProfile" styleClass="secondary-btn" text="Edit Profile" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- 2. Appearance & Theme Card -->
+                                        <VBox prefHeight="90.0" prefWidth="741.0" spacing="14.0" styleClass="surface-card">
+                                            <padding>
+                                                <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+                                            </padding>
+                                            <children>
+                                                <Label styleClass="title" text="Appearance &amp; Theme">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
+
+                                                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                                    <children>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="card-title" text="Color Theme">
+                                                   <font>
+                                                      <Font name="System Bold" size="15.0" />
+                                                   </font></Label>
+                                                                <Label styleClass="card-subtitle" text="Choose between Dark Navy (Rangoon Vision) or Light mode" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <HBox alignment="CENTER_LEFT" spacing="12.0" />
+                                            </children>
+                                        </VBox>
+
+                                              <!-- 3. Bus Tracking & Notifications Card -->
+                                        <VBox spacing="14.0" styleClass="surface-card">
+                                            <padding>
+                                                <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+                                            </padding>
+                                            <children>
+                                                <Label styleClass="title" text="Bus Tracking &amp; Alerts">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+
+                                                      <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                                    <children>
+                                                        <VBox prefHeight="58.0" prefWidth="452.0" spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Default Bus Route" />
+                                                                <Label prefHeight="0.0" prefWidth="334.0" styleClass="card-subtitle" text="Route shown first when opening Home dashboard" />
+                                                            </children>
+                                                        </VBox>
+
+                                                              <ComboBox fx:id="cmbDefaultRoute" prefWidth="190.0" promptText="Select route (e.g. YBS 65)" styleClass="form-input" />
+                                                    </children>
+                                                </HBox>
+
+                                                      <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                                    <children>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="form-label" text="GPS Refresh Interval" />
+                                                                <Label prefHeight="0.0" prefWidth="239.0" styleClass="card-subtitle" text="How often live bus positions update" />
+                                                            </children>
+                                                        </VBox>
+
+                                                              <ComboBox fx:id="cmbRefreshInterval" prefWidth="190.0" promptText="Every 10 sec" styleClass="form-input" visibleRowCount="0" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- 4. Save, Reset & Session Card -->
+                                        <VBox prefHeight="101.0" prefWidth="731.0" spacing="14.0">
+                                            <padding>
+                                                <Insets bottom="20.0" left="22.0" right="22.0" top="20.0" />
+                                            </padding>
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                    <children>
+                                                        <Button fx:id="btnSaveSettings" mnemonicParsing="false" onAction="#handleSaveSettings" styleClass="secondary-btn" text="Save Settings" />
+                                                        <Button fx:id="btnResetSettings" mnemonicParsing="false" onAction="#handleResetSettings" styleClass="secondary-btn" text="Reset Default" />
+                                                        <Pane HBox.hgrow="ALWAYS" />
+                                                        <Button fx:id="btnSettingsLogout" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-btn" text="🚪 Log Out">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.5" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </content>
+                </ScrollPane>
+
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
