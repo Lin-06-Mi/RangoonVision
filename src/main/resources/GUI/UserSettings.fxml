@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.shape.SVGPath?>
 <AnchorPane fx:id="appSettingsAnchorPane" prefHeight="736.0" prefWidth="811.0" styleClass="page-root" stylesheets="@../RVModel/desgin.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserSettingsController">
     <children>
         <VBox fx:id="appSettingsMainVBox" prefHeight="709.0" prefWidth="811.0" spacing="16.0" styleClass="view-content" AnchorPane.bottomAnchor="47.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -162,9 +163,14 @@
                                                         <Button fx:id="btnSaveSettings" mnemonicParsing="false" onAction="#handleSaveSettings" styleClass="secondary-btn" text="Save Settings" />
                                                         <Button fx:id="btnResetSettings" mnemonicParsing="false" onAction="#handleResetSettings" styleClass="secondary-btn" text="Reset Default" />
                                                         <Pane HBox.hgrow="ALWAYS" />
-                                                        <Button fx:id="btnSettingsLogout" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-btn" text="🚪 Log Out">
+                                                        <Button fx:id="logoutBtn" mnemonicParsing="false" styleClass="logout-btn" text=" Log Out">
+                                                            <graphic>
+                                                                <SVGPath content="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"
+                                                                         scaleX="0.75" scaleY="0.75"
+                                                                         styleClass="logout-icon" />
+                                                            </graphic>
                                                             <font>
-                                                                <Font name="System Bold" size="12.5" />
+                                                                <Font name="System Bold" />
                                                             </font>
                                                         </Button>
                                                     </children>

@@ -144,6 +144,14 @@
     -fx-cursor: hand;
     -fx-padding: 10 14 10 14;
 }
+.nav-btn {
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+}
+
+.nav-icon {
+    -fx-fill: #94a3b8;
+}
 .account-card {
     -fx-background-color: #0D1B30;
     -fx-background-radius: 12;
@@ -347,11 +355,48 @@
     -fx-font-weight: bold;
 }
 .logout-btn:hover{
-    -fx-background-color: #8f5f04;
+    -fx-background-color: #ffaf00;
     -fx-text-fill: white;
     -fx-cursor: hand;
     -fx-font-weight: bold;
 }
+.logout-icon{
+    -fx-fill: #ffffff;
+}
+/* ====== SETTINGS ====== */
+
+.form-input{
+    -fx-background-color:  #080f19;
+    -fx-border-color:  #60A5FA;
+    -fx-border-radius:  10;
+    -fx-background-radius: 10;
+    -fx-padding: 5 9 5 9;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+/* ၁။ ComboBox ပိတ်ထားချိန် ပြသည့် စာသား (Prompt text သို့မဟုတ် ရွေးထားသော item) */
+.form-input > .list-cell {
+    -fx-text-fill: #60A5FA;
+}
+
+/* ၂။ Dropdown list ပွင့်လာချိန် ပြသည့် item များ၏ စာသား */
+.form-input-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-text-fill: #60A5FA;
+}
+
+/* ၃။ Dropdown list ထဲမှာ Mouse hover တင်လိုက်ချိန် */
+.form-input-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: #a6d5f6;
+
+}
+
+/* ၄။ Dropdown list ထဲမှာ ရွေးချယ်ထားပြီးသား item */
+.form-input-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected {
+    -fx-text-fill: #60A5FA;
+}
+
+
 
 /* ====== DRIVER DASHBOARD ====== */
 .start-btn {

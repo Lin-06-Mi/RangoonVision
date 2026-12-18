@@ -5,7 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -13,6 +12,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="657.0" prefWidth="1050.0" styleClass="page-root" stylesheets="@../RVModel/desgin.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserMainController">
@@ -37,11 +37,7 @@
                         <Font name="Felix Titling" size="21.0" />
                      </font>
                   </Label>
-                  <ImageView fitHeight="86.0" fitWidth="92.0" layoutX="2.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../image/logo.jpg" />
-                     </image>
-                  </ImageView>
+                  <ImageView fitHeight="86.0" fitWidth="92.0" layoutX="2.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </AnchorPane>
 
@@ -57,15 +53,21 @@
             <Pane prefHeight="8.0" />
 
                         <!-- Navigation -->
-            <VBox prefHeight="160.0" prefWidth="217.0">
+            <VBox prefHeight="204.0" prefWidth="202.0">
                <children>
-                  <Button fx:id="btnHome" alignment="CENTER_LEFT" maxWidth="1.7693e+308" onAction="#clickHome" styleClass="nav-btn" text="Home">
+                  <Button fx:id="btnHome" alignment="CENTER_LEFT" maxWidth="1.7693e+308" onAction="#clickHome" prefHeight="37.0" prefWidth="155.0" styleClass="nav-btn" text="Home">
+                     <graphic>
+                        <SVGPath content="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" scaleX="0.75" scaleY="0.75" styleClass="nav-icon" />
+                     </graphic>
                      <font>
                         <Font size="13.5" />
                      </font>
                   </Button>
 
-                              <Button fx:id="btnRoute" alignment="CENTER_LEFT" maxWidth="1.7693e+308" onAction="#clickRoute" prefHeight="38.0" prefWidth="216.0" styleClass="nav-btn" text="Routes">
+                  <Button fx:id="btnRoute" alignment="CENTER_LEFT" maxWidth="1.7693e+308" onAction="#clickRoute" prefHeight="38.0" prefWidth="216.0" styleClass="nav-btn" text="Routes">
+                     <graphic>
+                        <SVGPath content="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 17l-6-2.11V7l6 2.11V17z" scaleX="0.75" scaleY="0.75" styleClass="nav-icon" />
+                     </graphic>
                      <font>
                         <Font size="13.5" />
                      </font>
@@ -73,11 +75,25 @@
 
                               <!-- Active item -->
                   <Button fx:id="btnprofile" alignment="CENTER_LEFT" maxWidth="1.7693e+308" onAction="#clickprofile" styleClass="nav-btn" text="Profile">
+                     <graphic>
+                        <SVGPath content="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" scaleX="0.75" scaleY="0.75" styleClass="nav-icon" />
+                     </graphic>
                      <font>
                         <Font size="13.5" />
                      </font>
                   </Button>
                   <Button fx:id="btnSetting" alignment="CENTER_LEFT" layoutX="10.0" layoutY="84.0" maxWidth="1.7693e+308" onAction="#clicksetting" styleClass="nav-btn" text="Settings">
+                     <graphic>
+                        <SVGPath content="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" scaleX="0.72" scaleY="0.72" styleClass="nav-icon" />
+                     </graphic>
+                     <font>
+                        <Font size="13.5" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnLogout" alignment="CENTER_LEFT" layoutX="10.0" layoutY="120.0" maxWidth="1.7693e+308" onAction="#clickLogout" styleClass="nav-btn" text="Logout">
+                     <graphic>
+                        <SVGPath content="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" scaleX="0.75" scaleY="0.75" styleClass="nav-icon" />
+                     </graphic>
                      <font>
                         <Font size="13.5" />
                      </font>

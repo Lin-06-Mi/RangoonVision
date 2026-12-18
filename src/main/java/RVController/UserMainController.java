@@ -52,6 +52,9 @@ public class UserMainController implements Initializable {
     private Button btnSetting;
 
     @FXML
+    private Button btnLogout;
+
+    @FXML
     private Label lblActiveRouteNum;
 
     @FXML
@@ -139,7 +142,7 @@ public class UserMainController implements Initializable {
             }
         }
 
-        btnmode.setText(isDark ? "Light" : "Dark");
+        btnmode.setText(isDark ? "☀ Light" : "☀ Dark");
     }
 
     @FXML
@@ -175,6 +178,11 @@ public class UserMainController implements Initializable {
     void clicksearch(ActionEvent event) {
 
     }
+    @FXML
+    void clickLogout(ActionEvent event) {
+
+    }
+
 
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {

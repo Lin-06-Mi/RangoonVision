@@ -16,6 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.shape.SVGPath?>
 <AnchorPane fx:id="profileAnchorPane" prefHeight="533.0" prefWidth="800.0" styleClass="page-root" stylesheets="@../RVModel/desgin.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="RVController.UserProfileController">
    <children>
       <VBox fx:id="profileMainVBox" spacing="16.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -72,7 +73,7 @@
 
                               <Region HBox.hgrow="ALWAYS" />
 
-                              <Button fx:id="btnEditProfile" mnemonicParsing="false" styleClass="secondary-btn" text="Edit Profile" />
+                              <Button fx:id="btnEditProfile" mnemonicParsing="false" onAction="#clickEditProfile" styleClass="secondary-btn" text="Edit Profile" />
                            </children>
                         </HBox>
 
@@ -135,7 +136,12 @@
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                            <children>
                               <Region HBox.hgrow="ALWAYS" />
-                              <Button fx:id="logoutBtn" mnemonicParsing="false" styleClass="logout-btn" text="🚪 Log Out">
+                              <Button fx:id="logoutBtn" mnemonicParsing="false" styleClass="logout-btn" text=" Log Out">
+                                 <graphic>
+                                    <SVGPath content="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"
+                                             scaleX="0.75" scaleY="0.75"
+                                             styleClass="logout-icon" />
+                                 </graphic>
                                  <font>
                                     <Font name="System Bold" />
                                  </font>
